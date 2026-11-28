@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24407817",
     "current_version": 2,
     "doi": "10.5281/zenodo.24407818",
+    "kind": "note",
     "lean_source": {
       "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
       "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181080Integrality.lean"
@@ -55,10 +56,12 @@
     "title": "Proof of Hanna's conjecture in OEIS A181080, COMMENTS, first line: integrality and binomial-power companions",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-22T15:30:13.074747022Z",
         "revision": "2",
-        "version": 2
+        "version": 2,
+        "version_label": null
       }
     ],
     "work": "hanna-a181080-integrality"
