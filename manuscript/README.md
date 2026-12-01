@@ -1,63 +1,84 @@
-# Hanna's conjecture in OEIS A181080, COMMENTS, first line
+# A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures
 
-**Integrality and binomial-power companions** — Haobo Ma (ChronoAI Pte Ltd, Singapore), then Wenlin Zhang (National University of Singapore; ChronoAI Pte Ltd, Singapore). Revision 2, 8 November 2026.
+Haobo Ma — ChronoAI Pte Ltd, Singapore  
+Wenlin Zhang — National University of Singapore; ChronoAI Pte Ltd, Singapore
+
+## Results
+
+For nonnegative integers `u,w,c`, the ordinary coefficients of
+
+`exp(sum(n>=1, sum(0<=k<=n, binomial(n,k)^(u*(n-k)+w*k+c) * x^(n+k)/n)))`
+
+are integers exactly when `c>=1` or `u+w>=2`. The note gives a complete
+written proof, including the endpoint and prime-two cases. The three excluded
+triples have explicit nonintegral coefficients. It also proves the linked
+negative-binomial conjectures, includes the coefficient-array linear-exponent
+extension, establishes Gauss congruences for eight logarithmic companions,
+confirms three nonintegral comparison series, and corrects the A181079
+companion from A181076 to A181078 (degree-four values 59 and 95, respectively).
+The A181075 exponential link is also corrected from A181076 to A181074;
+the corresponding degree-four logarithmic values are 59 and 71.
+
+The primary posing source is [Hanna's A181082 COMMENT](https://oeis.org/A181082),
+2 October 2010, entry revision 6 dated 22 September 2025. The note's coverage
+table identifies all eight exponential entries and their companions, source
+assertions, additional consequences, and the distinct statements outside its
+scope. No absolute priority claim is made.
 
 ## Build
 
-Build `note.tex` with **Tectonic 0.17.0**:
+Use **Tectonic 0.17.0**:
 
 ```sh
-tectonic note.tex
+tectonic --untrusted note.tex
 ```
 
-Alternatively, run `pdflatex note.tex` twice. The bibliography is embedded; BibTeX is unnecessary. Required standard packages are `geometry`, `amsmath`, `amssymb`, `amsthm`, `booktabs`, `array`, `fontenc`, `lmodern` and `hyperref`.
+Alternatively, run `pdflatex -interaction=nonstopmode -halt-on-error note.tex`
+twice. The bibliography is embedded; BibTeX and external figures are unnecessary.
+The document uses standard LaTeX packages listed in `note.tex`.
 
-## Results and sources
+## Exact arithmetic
 
-The note proves the integrality conjecture at [OEIS A181080, NAME and first COMMENTS](https://oeis.org/A181080). Corollaries 6 and 7 prove seven companion integrality assertions and a three-range linear-exponent extension. The eight exponential/logarithmic pairs are:
-
-| Exponential | Logarithmic coefficients |
-| --- | --- |
-| A181080 | A181081 |
-| A181070 | A181071 |
-| A166894 | A166895 |
-| A181082 | A181083 |
-| A181084 | A181085 |
-| A181074 | A181075 |
-| A181076 | A181077 |
-| A181078 | A181079 |
-
-For every pair, the logarithmic sequence is `c(m) = m [x^m] log A(x)`; its terms are integers satisfying the Dold congruences. The A181079 FORMULA sentence naming A181076 has the replacement A181078: their logarithmic coefficients at degree four are respectively 59 and 95. The lower-exponent comparison series specified in the COMMENTS of A181080, A181070 and A181074 are nonintegral, as those entries state; their first nonintegral coefficients occur at degree six and equal `327/2`, `45/2` and `1481/2`.
-
-The coverage table in Section 5 distinguishes the source's conjectures and assertions from consequences not posed there. A166895's separate 2024 asymptotic formula is outside the integrality results. A181072 and A181073, despite variant links, describe unrelated random walks and permutations. All scientific references and their locators appear in the note.
-
-## Written proofs, Lean declarations and finite checks
-
-The all-degree proofs are in the note. At revision `abb48f723fe221da235c625800ba0d2ca1755296`, the common Lean namespace prefix is `D5.S1.Recurrence.Algebraic.`:
-
-- [HannaA181080Integrality.lean](https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181080Integrality.lean): `HannaA181080Integrality.result` proves integrality of the literal A181080 formal exponential in every degree.
-- [HannaA181070Integrality.lean](https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181070Integrality.lean): `HannaA181070Integrality.result` proves A181070 integrality. Its `integralGeneric` declaration proves integrality for nonnegative arrays satisfying the two stated divisibility/congruence hypotheses, with a diagonal logarithm; `literalBounded` and `literalUnbounded` identify the coefficient formulas.
-- [HannaA181074Integrality.lean](https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181074Integrality.lean): `HannaA181074Integrality.result` proves A181074 integrality for its literal negative-binomial logarithm.
-
-The remaining five exponentials, the eight logarithmic conclusions, the linear-exponent families and the source corrections have the written proofs in Sections 2–5. The scope of the three named `result` declarations is exactly the three entries above.
-
-Python 3.10 or later, without third-party modules, reproduces the finite calculations:
+Python 3.10 or later, standard library only:
 
 ```sh
-python3 verify.py > checks-rebuilt.json
-cmp checks.json checks-rebuilt.json
+python3 verify.py --output reproduced-verification.json
+cmp verification.json reproduced-verification.json
 ```
 
-The default degree is 48; `--degree` accepts 8–96. The supplied output records:
+The checker computes all eight exponentials and Euler products through degree
+70 and independently evaluates the direct exponential sum through degree 16.
+It compares 574 values from the cited sixteen OEIS sequences. It checks the
+sharp criterion for the 72 admissible triples with `0<=u,w<=4`, `0<=c<=2`
+through degree 16. Array divisibility and prime scaling use `1<=n<=24`,
+`0<=k<=n` for binomial arrays, `0<=k<=24` for negative-binomial arrays,
+and primes `2,3,5,7,11`. Logarithmic Gauss congruences use every `m` with
+`p*m<=70` for those primes. The three excluded triples and all three source
+comparison series are checked by exact rational arithmetic.
 
-- Differential-recurrence/Euler-product agreement through degree 48 for all eight exponentials, plus direct-exponential agreement through degree 16.
-- Eight exact logarithmic-formula comparisons through degree 48, and the fixed OEIS prefixes at indices 0–8.
-- 28,800 prime-scaling parameter triples: eight arrays, rows 1–24, columns 0–24, primes 2, 3, 5, 7, 11, 13. The divisibility condition is also tested on these triples.
-- 496 Dold congruences with scaled index at most 48, and the three degree-six nonintegrality witnesses.
-- 4,914 prime-scaling checks of the linear-exponent extension on `1+t+t^2`, `1+2t+t^3` and `1/(1-t)`, and 21 recurrence/direct-exponential/Euler-product comparisons through degree 12.
+`source-values.json` retains the exact reference integers in hexadecimal,
+alongside source URLs, attribution, indices and original source digests.
+`verification.json` gives deterministic ranges, counts and coefficient digests.
+These finite checks support the written proofs; they do not replace their
+unbounded conclusions. The general coefficient-array extension has its written
+proof in Corollary 6; its full parameter range is not a finite-check claim.
 
-Full coefficient vectors and Euler exponents are represented by SHA256 digests of compact JSON lists of exact rational strings. These finite checks are distinct from the all-degree proofs. `manifest.json` gives the SHA256 and size of each other source member.
+## Formal scope
+
+The seven linked `.lean` files in the note give their respective `result`
+declarations for A181082, A181080, A181084, A181070, A181074, A181076 and
+A181078 at one pinned source revision. Each states integrality of the literal
+formal exponential in every degree, including degree zero. The A181070 file
+also gives `coefficientDivisibility`, `coeffLift` and `integralGeneric` for
+the base-array properties and the nonnegative-array criterion.
+
+The exact parameter classification, the A166894 specialization, the logarithmic
+congruences, the comparison values and the companion correction have written
+proofs in `note.tex`. They are not the conclusions of those seven individual
+`result` declarations.
 
 ## License
 
-Copyright 2026 Haobo Ma and Wenlin Zhang. The note, metadata and original accompanying code are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (`cc-by-4.0`).
+The note and checker: Creative Commons Attribution 4.0 International,
+**CC BY 4.0**, `cc-by-4.0`. The reference values are attributed to the OEIS
+contributors and retain the [OEIS terms](https://oeis.org/LICENSE).

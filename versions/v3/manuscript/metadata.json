@@ -1,0 +1,29 @@
+{
+  "id": "hanna-a181080-integrality",
+  "revision": 3,
+  "problem_ids": [
+    "hanna181082",
+    "hanna181080",
+    "hanna181084",
+    "hanna181070",
+    "hanna181074",
+    "oeis-a181076-hanna-integrality",
+    "hanna181078"
+  ],
+  "topic": "Hanna's binomial-power integrality conjectures and their sharp affine-exponent boundary",
+  "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We prove Paul D. Hanna's integrality conjecture in OEIS A181082, COMMENT, first line (2 October 2010; entry revision 6, 22 September 2025), by prime-scaling congruences and the Dieudonne-Dwork criterion. More generally, for nonnegative integers u,w,c, the ordinary coefficients of exp(sum_{n>=1} sum_{k=0}^n binomial(n,k)^(u(n-k)+wk+c) x^(n+k)/n) are integers if and only if c>=1 or u+w>=2. The same method proves the linked negative-binomial conjectures and Gauss congruences for eight logarithmic companions, confirms three nonintegral comparison series, and corrects two companion cross-references.",
+  "summary": "A sharp written integrality criterion for all nonnegative affine-exponent parameters; eight named exponential series, their logarithmic Gauss congruences, three nonintegral comparison series, and two corrected companion identities. Seven pinned Lean result declarations cover their individual literal exponentials; the parameter classification and additional consequences have written proofs. Exact finite checks have explicit ranges.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
+}

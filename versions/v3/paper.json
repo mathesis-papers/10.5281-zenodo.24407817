@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 93358,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "45823016b4e09144fa64c49fd1feac05c8aa9707b0ac19d7169429b743acd9fb",
+      "sha256": "45823016b4e09144fa64c49fd1feac05c8aa9707b0ac19d7169429b743acd9fb"
+    },
+    "source": {
+      "bytes": 80190,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "6ed1a8053e4dec3b54ce42a015e90cba3ee8665efa9fad797b9ca2bbcd436a88",
+      "sha256": "6ed1a8053e4dec3b54ce42a015e90cba3ee8665efa9fad797b9ca2bbcd436a88"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We prove Paul D. Hanna's integrality conjecture in OEIS A181082, COMMENT, first line (2 October 2010; entry revision 6, 22 September 2025), by prime-scaling congruences and the Dieudonne-Dwork criterion. More generally, for nonnegative integers u,w,c, the ordinary coefficients of exp(sum_{n>=1} sum_{k=0}^n binomial(n,k)^(u(n-k)+wk+c) x^(n+k)/n) are integers if and only if c>=1 or u+w>=2. The same method proves the linked negative-binomial conjectures and Gauss congruences for eight logarithmic companions, confirms three nonintegral comparison series, and corrects two companion cross-references.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "710a79fb947375958b6ba56de080a0a961bf9786",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 93358,
+      "sha256": "45823016b4e09144fa64c49fd1feac05c8aa9707b0ac19d7169429b743acd9fb",
+      "url": "/api/v1/collected-papers/hanna-a181080-integrality/files/pdf?version=3"
+    },
+    "previous_version": "2",
+    "publication": "public",
+    "published_on": "2026-12-01T00:55:50.167475920Z",
+    "record": "hanna-a181080-integrality",
+    "repository_name": "10.5281-zenodo.24407817",
+    "source": {
+      "bytes": 80190,
+      "sha256": "6ed1a8053e4dec3b54ce42a015e90cba3ee8665efa9fad797b9ca2bbcd436a88",
+      "url": "/api/v1/collected-papers/hanna-a181080-integrality/files/source?version=3"
+    },
+    "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": "2",
+        "published_on": "2026-12-01T00:55:50.167475920Z",
+        "revision": "3",
+        "version": 3,
+        "version_label": null
+      }
+    ],
+    "work": "hanna-a181080-integrality"
+  }
+}

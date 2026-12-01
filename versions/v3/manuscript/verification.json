@@ -1,0 +1,847 @@
+{
+  "A181074_comparison": {
+    "coefficient": "1481/2",
+    "coefficient_prefix": [
+      "1",
+      "2",
+      "4",
+      "11",
+      "59",
+      "1481/2"
+    ],
+    "first_nonintegral_degree": 6,
+    "ghost_prefix": [
+      "1",
+      "3",
+      "7",
+      "27",
+      "231",
+      "4038"
+    ]
+  },
+  "A181075_companion": {
+    "correct": "A181074",
+    "correct_ghost": 71,
+    "degree": 4,
+    "incorrect": "A181076",
+    "incorrect_ghost": 59
+  },
+  "A181079_companion": {
+    "correct": "A181078",
+    "correct_ghost": 95,
+    "degree": 4,
+    "incorrect": "A181076",
+    "incorrect_ghost": 59
+  },
+  "arithmetic": "exact integers and rational numbers; no rounding",
+  "array_upper_range": [
+    1,
+    24
+  ],
+  "binomial_lower_range": "0 <= k <= n",
+  "coverage": "Finite coefficient, Euler-product, divisibility and congruence checks. The unbounded conclusions have written proofs in note.tex.",
+  "excluded_parameters": [
+    {
+      "coefficient": "5/2",
+      "coefficient_prefix": [
+        "1",
+        "2",
+        "5/2"
+      ],
+      "first_nonintegral_degree": 3,
+      "ghost_prefix": [
+        "1",
+        "3",
+        "5/2"
+      ],
+      "parameters": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "coefficient": "327/2",
+      "coefficient_prefix": [
+        "1",
+        "2",
+        "3",
+        "7",
+        "25",
+        "327/2"
+      ],
+      "first_nonintegral_degree": 6,
+      "ghost_prefix": [
+        "1",
+        "3",
+        "4",
+        "15",
+        "86",
+        "807"
+      ],
+      "parameters": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "coefficient": "45/2",
+      "coefficient_prefix": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "10",
+        "45/2"
+      ],
+      "first_nonintegral_degree": 6,
+      "ghost_prefix": [
+        "1",
+        "3",
+        "4",
+        "7",
+        "21",
+        "63"
+      ],
+      "parameters": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "families": {
+    "A166894": {
+      "base": "binomial",
+      "coefficient_sha256": "aef1a4fa1136138e0b2e6388d73058a5d049f938138d50c745882ccfcd7ca86e",
+      "degrees": [
+        0,
+        70
+      ],
+      "direct_exponential_degrees": [
+        0,
+        16
+      ],
+      "divisibility_comparisons": 324,
+      "euler_exponent_sha256": "716ccf7d587c4c205570493542e45d3cc824eefa06854bdc07e8e4bf29253a7d",
+      "parameters": [
+        1,
+        1,
+        0
+      ],
+      "prefix_through_degree_six": [
+        "1",
+        "1",
+        "2",
+        "4",
+        "14",
+        "89",
+        "1050"
+      ],
+      "prime_scaling_comparisons": 1620
+    },
+    "A181070": {
+      "base": "binomial",
+      "coefficient_sha256": "35c56163107da4264c13bad9fccdde11b63dc2e45068eedddab3cd39a4340b8d",
+      "degrees": [
+        0,
+        70
+      ],
+      "direct_exponential_degrees": [
+        0,
+        16
+      ],
+      "divisibility_comparisons": 324,
+      "euler_exponent_sha256": "7513ded185483d62338edf8ee6ad8aba5fd9ef93e05f93f8e1a077e43d15e0d5",
+      "parameters": [
+        0,
+        1,
+        1
+      ],
+      "prefix_through_degree_six": [
+        "1",
+        "1",
+        "2",
+        "4",
+        "8",
+        "23",
+        "88"
+      ],
+      "prime_scaling_comparisons": 1620
+    },
+    "A181074": {
+      "base": "negative-binomial",
+      "coefficient_sha256": "286583a9a47ae91f8c4fb33e8d31e2e4d47934c25f6030185cd3fb6cacda1d90",
+      "degrees": [
+        0,
+        70
+      ],
+      "direct_exponential_degrees": [
+        0,
+        16
+      ],
+      "divisibility_comparisons": 600,
+      "euler_exponent_sha256": "f51846ea7a1b233c02a489e64c826ceeb1352be677aed3c87270ac071924d1db",
+      "parameters": [
+        0,
+        1,
+        1
+      ],
+      "prefix_through_degree_six": [
+        "1",
+        "1",
+        "2",
+        "5",
+        "23",
+        "231",
+        "5405"
+      ],
+      "prime_scaling_comparisons": 3000
+    },
+    "A181076": {
+      "base": "negative-binomial",
+      "coefficient_sha256": "0c9ee684c71db3fdd52398ca0ab5663870fc17cacd793752814617be75a25dcd",
+      "degrees": [
+        0,
+        70
+      ],
+      "direct_exponential_degrees": [
+        0,
+        16
+      ],
+      "divisibility_comparisons": 600,
+      "euler_exponent_sha256": "cbef7200cb6a64673c46b8d9b41b8e72f3316302c84a4251d92495bfc79e0084",
+      "parameters": [
+        1,
+        0,
+        0
+      ],
+      "prefix_through_degree_six": [
+        "1",
+        "1",
+        "2",
+        "5",
+        "20",
+        "168",
+        "3659"
+      ],
+      "prime_scaling_comparisons": 3000
+    },
+    "A181078": {
+      "base": "negative-binomial",
+      "coefficient_sha256": "44173287cee48990dfc535c0fca93b84054895ebff05210ae02c6c7f09de5099",
+      "degrees": [
+        0,
+        70
+      ],
+      "direct_exponential_degrees": [
+        0,
+        16
+      ],
+      "divisibility_comparisons": 600,
+      "euler_exponent_sha256": "1f4285b2b80fdccaf6083424fe237dd168f5fdf84a78f13fdaaff3541b252d79",
+      "parameters": [
+        1,
+        1,
+        -1
+      ],
+      "prefix_through_degree_six": [
+        "1",
+        "1",
+        "2",
+        "5",
+        "29",
+        "657",
+        "61207"
+      ],
+      "prime_scaling_comparisons": 3000
+    },
+    "A181080": {
+      "base": "binomial",
+      "coefficient_sha256": "b7820ef2f86de918f47bc2a04c23a03d521ded3cced1fd2a413580e41ed1e75a",
+      "degrees": [
+        0,
+        70
+      ],
+      "direct_exponential_degrees": [
+        0,
+        16
+      ],
+      "divisibility_comparisons": 324,
+      "euler_exponent_sha256": "ecd12c259f7aef9aadd31a295d88416027d37bc5ddc12eb6c30d016568c567c6",
+      "parameters": [
+        1,
+        0,
+        1
+      ],
+      "prefix_through_degree_six": [
+        "1",
+        "1",
+        "2",
+        "4",
+        "14",
+        "83",
+        "774"
+      ],
+      "prime_scaling_comparisons": 1620
+    },
+    "A181082": {
+      "base": "binomial",
+      "coefficient_sha256": "2240102d3d65b0e5a2c2ebb496156bcdf2e0ce1d221498869d911740e7a0e770",
+      "degrees": [
+        0,
+        70
+      ],
+      "direct_exponential_degrees": [
+        0,
+        16
+      ],
+      "divisibility_comparisons": 324,
+      "euler_exponent_sha256": "10e301eda2e88e0091be3a84a98fe987489fea022e78d8a6c2ae6e36860c54e2",
+      "parameters": [
+        1,
+        2,
+        0
+      ],
+      "prefix_through_degree_six": [
+        "1",
+        "1",
+        "2",
+        "6",
+        "34",
+        "375",
+        "15200"
+      ],
+      "prime_scaling_comparisons": 1620
+    },
+    "A181084": {
+      "base": "binomial",
+      "coefficient_sha256": "9f5d71bf7b623c9972938eb6c73243549b586bb0748a412cb6936f6aace170d3",
+      "degrees": [
+        0,
+        70
+      ],
+      "direct_exponential_degrees": [
+        0,
+        16
+      ],
+      "divisibility_comparisons": 324,
+      "euler_exponent_sha256": "063b6d679b0b6c93298740d8c333b6094332a0052ee669fec05872e7a9b202f2",
+      "parameters": [
+        1,
+        2,
+        1
+      ],
+      "prefix_through_degree_six": [
+        "1",
+        "1",
+        "2",
+        "10",
+        "92",
+        "1367",
+        "87090"
+      ],
+      "prime_scaling_comparisons": 1620
+    }
+  },
+  "ghost_congruence_comparisons": 704,
+  "negative_binomial_lower_range": [
+    0,
+    24
+  ],
+  "primes": [
+    2,
+    3,
+    5,
+    7,
+    11
+  ],
+  "schema_version": 1,
+  "sharp_parameter_checks": {
+    "degrees": [
+      0,
+      16
+    ],
+    "divisibility_comparisons": 23328,
+    "parameters": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        3,
+        2
+      ],
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        4,
+        1
+      ],
+      [
+        0,
+        4,
+        2
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        0
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        4,
+        0
+      ],
+      [
+        1,
+        4,
+        1
+      ],
+      [
+        1,
+        4,
+        2
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        3,
+        0
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        2,
+        4,
+        0
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        2
+      ],
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        3,
+        2,
+        0
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        3,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        0
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        3,
+        3,
+        2
+      ],
+      [
+        3,
+        4,
+        0
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        3,
+        4,
+        2
+      ],
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        2
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        4,
+        1,
+        2
+      ],
+      [
+        4,
+        2,
+        0
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        2,
+        2
+      ],
+      [
+        4,
+        3,
+        0
+      ],
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        4,
+        3,
+        2
+      ],
+      [
+        4,
+        4,
+        0
+      ],
+      [
+        4,
+        4,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ]
+    ],
+    "prime_scaling_comparisons": 116640
+  },
+  "source_comparisons": [
+    {
+      "first_index": 0,
+      "last_index": 70,
+      "matched_values": 71,
+      "sequence": "A181082",
+      "source_url": "https://oeis.org/A181082/b181082.txt"
+    },
+    {
+      "first_index": 1,
+      "last_index": 70,
+      "matched_values": 70,
+      "sequence": "A181083",
+      "source_url": "https://oeis.org/A181083/b181083.txt"
+    },
+    {
+      "first_index": 0,
+      "last_index": 70,
+      "matched_values": 71,
+      "sequence": "A181080",
+      "source_url": "https://oeis.org/A181080/b181080.txt"
+    },
+    {
+      "first_index": 1,
+      "last_index": 70,
+      "matched_values": 70,
+      "sequence": "A181081",
+      "source_url": "https://oeis.org/A181081/b181081.txt"
+    },
+    {
+      "first_index": 0,
+      "last_index": 70,
+      "matched_values": 71,
+      "sequence": "A181084",
+      "source_url": "https://oeis.org/A181084/b181084.txt"
+    },
+    {
+      "first_index": 1,
+      "last_index": 60,
+      "matched_values": 60,
+      "sequence": "A181085",
+      "source_url": "https://oeis.org/A181085/b181085.txt"
+    },
+    {
+      "first_index": 0,
+      "last_index": 20,
+      "matched_values": 21,
+      "sequence": "A181070",
+      "source_url": "https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A181/A181070.seq"
+    },
+    {
+      "first_index": 1,
+      "last_index": 19,
+      "matched_values": 19,
+      "sequence": "A181071",
+      "source_url": "https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A181/A181071.seq"
+    },
+    {
+      "first_index": 0,
+      "last_index": 16,
+      "matched_values": 17,
+      "sequence": "A166894",
+      "source_url": "https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A166/A166894.seq"
+    },
+    {
+      "first_index": 1,
+      "last_index": 15,
+      "matched_values": 15,
+      "sequence": "A166895",
+      "source_url": "https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A166/A166895.seq"
+    },
+    {
+      "first_index": 0,
+      "last_index": 15,
+      "matched_values": 16,
+      "sequence": "A181074",
+      "source_url": "https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A181/A181074.seq"
+    },
+    {
+      "first_index": 1,
+      "last_index": 15,
+      "matched_values": 15,
+      "sequence": "A181075",
+      "source_url": "https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A181/A181075.seq"
+    },
+    {
+      "first_index": 0,
+      "last_index": 15,
+      "matched_values": 16,
+      "sequence": "A181076",
+      "source_url": "https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A181/A181076.seq"
+    },
+    {
+      "first_index": 1,
+      "last_index": 15,
+      "matched_values": 15,
+      "sequence": "A181077",
+      "source_url": "https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A181/A181077.seq"
+    },
+    {
+      "first_index": 0,
+      "last_index": 13,
+      "matched_values": 14,
+      "sequence": "A181078",
+      "source_url": "https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A181/A181078.seq"
+    },
+    {
+      "first_index": 1,
+      "last_index": 13,
+      "matched_values": 13,
+      "sequence": "A181079",
+      "source_url": "https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A181/A181079.seq"
+    }
+  ],
+  "source_values_matched": 574,
+  "status": "pass"
+}

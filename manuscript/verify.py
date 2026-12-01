@@ -3,264 +3,211 @@ from fractions import Fraction
 import hashlib
 import json
 from math import comb
+from pathlib import Path
 
 
-EXPECTED = {
-    'A181080': [1, 1, 2, 4, 14, 83, 774, 10641, 255918],
-    'A181070': [1, 1, 2, 4, 8, 23, 88, 379, 3044],
-    'A166894': [1, 1, 2, 4, 14, 89, 1050, 28983, 2066217],
-    'A181082': [1, 1, 2, 6, 34, 375, 15200, 2066401, 450054919],
-    'A181074': [1, 1, 2, 5, 23, 231, 5405, 322799, 42761356],
-    'A181076': [1, 1, 2, 5, 20, 168, 3659, 204644, 25503314],
-    'A181078': [1, 1, 2, 5, 29, 657, 61207, 22168009, 29875987984],
-    'A181084': [1, 1, 2, 10, 92, 1367, 87090, 20385333, 6633475836],
+PRIMES = [2, 3, 5, 7, 11]
+FAMILIES = {
+    'A181082': ('binomial', (1, 2, 0), 'A181083'),
+    'A181080': ('binomial', (1, 0, 1), 'A181081'),
+    'A181084': ('binomial', (1, 2, 1), 'A181085'),
+    'A181070': ('binomial', (0, 1, 1), 'A181071'),
+    'A166894': ('binomial', (1, 1, 0), 'A166895'),
+    'A181074': ('negative-binomial', (0, 1, 1), 'A181075'),
+    'A181076': ('negative-binomial', (1, 0, 0), 'A181077'),
+    'A181078': ('negative-binomial', (1, 1, -1), 'A181079'),
 }
-LOG_IDENTIFIERS = {
-    'A181080': 'A181081', 'A181070': 'A181071', 'A166894': 'A166895',
-    'A181082': 'A181083', 'A181074': 'A181075', 'A181076': 'A181077',
-    'A181078': 'A181079', 'A181084': 'A181085',
-}
-PRIMES = [2, 3, 5, 7, 11, 13]
 
 
-def valuation(number, prime):
-    assert number > 0
+def digest(values):
+    data = json.dumps(values, sort_keys=True, separators=(',', ':')).encode()
+    return hashlib.sha256(data).hexdigest()
+
+
+def valuation(value, prime):
+    assert value > 0
     exponent = 0
-    while number % prime == 0:
-        number //= prime
+    while value % prime == 0:
         exponent += 1
+        value //= prime
     return exponent
 
 
-def binomial_base(identifier, row, column):
-    if identifier in ['A181074', 'A181076', 'A181078']:
-        return comb(row + column - 1, column)
-    return comb(row, column) if column <= row else 0
+def base_exponent(mode, parameters, upper, lower):
+    left, right, shift = parameters
+    if mode == 'binomial':
+        return comb(upper, lower), left * (upper - lower) + right * lower + shift
+    return comb(upper + lower - 1, lower), left * upper + right * lower + shift
 
 
-def power_exponent(identifier, row, column, comparison=False):
-    if identifier == 'A181080':
-        return row - column + (not comparison)
-    if identifier in ['A181070', 'A181074']:
-        return column + (not comparison)
-    if identifier in ['A166894', 'A181076']:
-        return row
-    if identifier == 'A181082':
-        return row + column
-    if identifier == 'A181078':
-        return row + column - 1
-    if identifier == 'A181084':
-        return row + column + 1
-    raise ValueError(identifier)
-
-
-def array_value(identifier, row, column, comparison=False, modulus=None):
-    if identifier not in ['A181074', 'A181076', 'A181078'] and column > row:
-        return 0
-    base = binomial_base(identifier, row, column)
-    exponent = power_exponent(identifier, row, column, comparison)
-    return pow(base, exponent) if modulus is None else pow(base, exponent, modulus)
-
-
-def logarithm_coefficients(identifier, degree, comparison=False):
+def logarithm(mode, parameters, degree):
     result = [Fraction(0) for index in range(degree + 1)]
-    for row in range(1, degree + 1):
-        for column in range(degree - row + 1):
-            result[row + column] += Fraction(array_value(identifier, row, column, comparison), row)
+    for upper in range(1, degree + 1):
+        limit = min(upper, degree - upper) if mode == 'binomial' else degree - upper
+        for lower in range(limit + 1):
+            base, exponent = base_exponent(mode, parameters, upper, lower)
+            assert exponent >= 0
+            result[upper + lower] += Fraction(base ** exponent, upper)
     return result
 
 
-def exponential_recurrence(logarithm):
-    result = [Fraction(1)]
-    for degree in range(1, len(logarithm)):
-        result.append(sum((index * logarithm[index] * result[degree - index]
-                           for index in range(1, degree + 1)), Fraction(0)) / degree)
+def exponential(logarithmic):
+    ghost = [index * value for index, value in enumerate(logarithmic)]
+    coefficients = [Fraction(1)]
+    for degree in range(1, len(logarithmic)):
+        coefficients.append(sum(ghost[index] * coefficients[degree - index]
+                                for index in range(1, degree + 1)) / degree)
+    return coefficients, ghost
+
+
+def direct_exponential(logarithmic):
+    degree = len(logarithmic) - 1
+    power = [Fraction(1)] + [Fraction(0)] * degree
+    result = power.copy()
+    factorial = 1
+    for exponent in range(1, degree + 1):
+        power = [sum(power[index - offset] * logarithmic[offset]
+                     for offset in range(1, index + 1)) for index in range(degree + 1)]
+        factorial *= exponent
+        result = [value + term / factorial for value, term in zip(result, power)]
     return result
-
-
-def mobius(number):
-    sign = 1
-    divisor = 2
-    while divisor * divisor <= number:
-        if number % divisor == 0:
-            number //= divisor
-            sign = -sign
-            if number % divisor == 0:
-                return 0
-        divisor += 1
-    return -sign if number > 1 else sign
 
 
 def euler_product(ghost):
     degree = len(ghost) - 1
-    result = [1] + [0] * degree
-    exponents = []
+    exponents = [0] * (degree + 1)
+    coefficients = [1] + [0] * degree
     for index in range(1, degree + 1):
-        numerator = sum(mobius(divisor) * ghost[index // divisor]
-                        for divisor in range(1, index + 1) if index % divisor == 0)
-        assert numerator.denominator == 1 and numerator.numerator % index == 0
-        exponent = numerator.numerator // index
-        exponents.append(exponent)
+        numerator = ghost[index] - sum(divisor * exponents[divisor]
+                                      for divisor in range(1, index) if index % divisor == 0)
+        exponent = numerator / index
+        assert exponent.denominator == 1
+        exponents[index] = int(exponent)
         factor = [1]
-        for order in range(1, degree // index + 1):
-            numerator = factor[-1] * (exponent + order - 1)
-            assert numerator % order == 0
-            factor.append(numerator // order)
-        result = [sum(result[target - order * index] * factor[order]
-                      for order in range(target // index + 1)) for target in range(degree + 1)]
-    return result, exponents
+        for power in range(1, degree // index + 1):
+            term = Fraction(factor[-1] * (exponents[index] + power - 1), power)
+            assert term.denominator == 1
+            factor.append(int(term))
+        coefficients = [sum(coefficients[position - index * power] * factor[power]
+                            for power in range(position // index + 1))
+                        for position in range(degree + 1)]
+    return coefficients, exponents
 
 
-def direct_exponential(logarithm):
-    degree = len(logarithm) - 1
-    term = [Fraction(1)] + [Fraction(0)] * degree
-    result = list(term)
-    for order in range(1, degree + 1):
-        term = [sum((term[target - index] * logarithm[index]
-                     for index in range(1, target + 1)), Fraction(0)) / order
-                for target in range(degree + 1)]
-        result = [left + right for left, right in zip(result, term)]
-    return result
+def array_checks(mode, parameters, maximum_upper, maximum_lower=None):
+    divisibility = 0
+    scaling = 0
+    for upper in range(1, maximum_upper + 1):
+        limit = upper if mode == 'binomial' else maximum_lower
+        for lower in range(limit + 1):
+            base, exponent = base_exponent(mode, parameters, upper, lower)
+            assert lower * pow(base, exponent, upper) % upper == 0
+            divisibility += 1
+            for prime in PRIMES:
+                modulus = prime ** (valuation(upper, prime) + 1)
+                scaled_base, scaled_exponent = base_exponent(
+                    mode, parameters, prime * upper, prime * lower)
+                assert (scaled_base - base) % modulus == 0
+                assert pow(scaled_base, scaled_exponent, modulus) == pow(base, exponent, modulus)
+                scaling += 1
+    return divisibility, scaling
 
 
-def digest(values):
-    return hashlib.sha256(json.dumps([str(value) for value in values], separators=(',', ':')).encode()).hexdigest()
-
-
-def logarithmic_formula(identifier, degree):
-    result = [Fraction(0)]
-    for index in range(1, degree + 1):
-        upper = index - 1 if identifier in ['A181074', 'A181076', 'A181078'] else index // 2
-        total = Fraction(0)
-        for column in range(upper + 1):
-            row = index - column
-            base = comb(index - 1, column) if upper == index - 1 and identifier in ['A181074', 'A181076', 'A181078'] else comb(row, column)
-            exponent = power_exponent(identifier, row, column)
-            total += Fraction(index * base ** exponent, row)
-        result.append(total)
-    return result
-
-
-def linear_family_checks():
-    degree = 12
-    prime_list = [2, 3, 5]
-    count = 0
-    coefficient_checks = 0
-    series_list = [[1, 1, 1], [1, 2, 0, 1], [1] * (5 * degree + 1)]
-    parameters = [(0, 0, 1), (0, 2, 2), (1, 1, 1), (1, 0, 0),
-                  (2, 1, 0), (1, 1, -1), (2, 3, -1)]
-    for series in series_list:
-        powers = [[1] + [0] * (5 * degree)]
-        for row in range(1, 5 * degree + 1):
-            powers.append([sum(powers[-1][column - offset] * series[offset]
-                               for offset in range(min(column, len(series) - 1) + 1))
-                           for column in range(5 * degree + 1)])
-        for row_factor, column_factor, shift in parameters:
-            for row in range(1, 7):
-                for column in range(13):
-                    base = powers[row][column]
-                    exponent = row_factor * row + column_factor * column + shift
-                    value = base ** exponent
-                    assert column * value % row == 0
-                    for prime in prime_list:
-                        modulus = prime ** (valuation(row, prime) + 1)
-                        scaled_exponent = row_factor * prime * row + column_factor * prime * column + shift
-                        scaled = pow(powers[prime * row][prime * column], scaled_exponent, modulus)
-                        assert (scaled - pow(base, exponent, modulus)) % modulus == 0
-                        count += 1
-            logarithm = [Fraction(0)] * (degree + 1)
-            for row in range(1, degree + 1):
-                for column in range(degree - row + 1):
-                    exponent = row_factor * row + column_factor * column + shift
-                    logarithm[row + column] += Fraction(powers[row][column] ** exponent, row)
-            coefficients = exponential_recurrence(logarithm)
-            assert all(value.denominator == 1 for value in coefficients)
-            assert direct_exponential(logarithm) == coefficients
-            product, unused = euler_product([index * value for index, value in enumerate(logarithm)])
-            assert product == coefficients
-            coefficient_checks += 1
-    return {'series': ['1+t+t^2', '1+2t+t^3', '1/(1-t)'],
-            'parameters_r_s_delta': parameters, 'rows': [1, 6], 'columns': [0, 12],
-            'primes': prime_list, 'prime_scaling_checks': count,
-            'integral_exponential_checks': coefficient_checks, 'coefficient_degree': degree}
-
-
-def main():
-    parser = argparse.ArgumentParser(description='Exact finite checks for the formal exponentials in note.tex.')
-    parser.add_argument('--degree', type=int, default=48)
-    arguments = parser.parse_args()
-    assert 8 <= arguments.degree <= 96
-    degree = arguments.degree
-    families = {}
-    for identifier, expected in EXPECTED.items():
-        logarithm = logarithm_coefficients(identifier, degree)
-        ghost = [index * value for index, value in enumerate(logarithm)]
-        assert ghost == logarithmic_formula(identifier, degree)
+def verify(folder):
+    references = json.loads((folder / 'source-values.json').read_text())
+    reports = {}
+    comparisons = []
+    total_ghost = 0
+    for identifier, (mode, parameters, companion) in FAMILIES.items():
+        logarithmic = logarithm(mode, parameters, 70)
+        coefficients, ghost = exponential(logarithmic)
+        assert all(value.denominator == 1 and value >= 0 for value in coefficients)
         assert all(value.denominator == 1 for value in ghost)
-        coefficients = exponential_recurrence(logarithm)
-        assert all(value.denominator == 1 for value in coefficients)
-        assert coefficients[:len(expected)] == expected
         product, exponents = euler_product(ghost)
         assert product == coefficients
-        direct_degree = min(16, degree)
-        assert direct_exponential(logarithm[:direct_degree + 1]) == coefficients[:direct_degree + 1]
-        array_checks = 0
+        assert direct_exponential(logarithmic[:17]) == coefficients[:17]
+        for sequence, actual in [(identifier, coefficients), (companion, ghost)]:
+            row = references[sequence]
+            for index, value in row['values']:
+                assert actual[index] == int(value, 16), (sequence, index)
+            comparisons.append({'sequence': sequence, 'matched_values': len(row['values']),
+                                'first_index': row['values'][0][0],
+                                'last_index': row['values'][-1][0], 'source_url': row['source_url']})
         for prime in PRIMES:
-            for row in range(1, 25):
-                modulus = prime ** (valuation(row, prime) + 1)
-                for column in range(25):
-                    assert column * array_value(identifier, row, column, modulus=row) % row == 0
-                    difference = (array_value(identifier, prime * row, prime * column, modulus=modulus)
-                                  - array_value(identifier, row, column, modulus=modulus))
-                    assert difference % modulus == 0
-                    array_checks += 1
-        ghost_checks = 0
-        for prime in PRIMES:
-            for index in range(1, degree // prime + 1):
-                modulus = prime ** (valuation(index, prime) + 1)
-                assert (ghost[prime * index] - ghost[index]) % modulus == 0
-                ghost_checks += 1
-        families[identifier] = {
-            'degrees': [0, degree], 'oeis_prefix': expected,
-            'coefficient_sha256': digest(coefficients),
+            for index in range(1, 70 // prime + 1):
+                assert (ghost[prime * index] - ghost[index]) % prime ** (valuation(index, prime) + 1) == 0
+                total_ghost += 1
+        divisibility, scaling = array_checks(mode, parameters, 24, 24)
+        reports[identifier] = {
+            'parameters': parameters, 'base': mode, 'degrees': [0, 70],
+            'coefficient_sha256': digest([int(value) for value in coefficients]),
             'euler_exponent_sha256': digest(exponents),
-            'direct_exponential_degrees': [0, direct_degree],
-            'array_checks': array_checks, 'ghost_checks': ghost_checks,
-            'logarithmic_sequence': LOG_IDENTIFIERS[identifier],
-            'logarithmic_coefficient_sha256': digest(ghost[1:]),
-            'logarithmic_prefix': [str(value) for value in ghost[1:9]],
+            'direct_exponential_degrees': [0, 16],
+            'divisibility_comparisons': divisibility, 'prime_scaling_comparisons': scaling,
+            'prefix_through_degree_six': [str(value) for value in coefficients[:7]],
         }
-        if identifier == 'A181080':
-            assert ghost[1:9] == [1, 3, 7, 39, 336, 4077, 68461, 1955295]
-    comparisons = {}
-    for identifier, expected in [('A181080', Fraction(327, 2)),
-                                 ('A181070', Fraction(45, 2)),
-                                 ('A181074', Fraction(1481, 2))]:
-        logarithm = logarithm_coefficients(identifier, 6, comparison=True)
-        coefficients = exponential_recurrence(logarithm)
-        assert coefficients[6] == expected
-        assert all(value.denominator == 1 for value in coefficients[:6])
-        assert direct_exponential(logarithm) == coefficients
-        comparisons[identifier] = {
-            'first_nonintegral_degree': 6, 'coefficient': str(expected),
-            'ghost_prefix': [str(index * logarithm[index]) for index in range(1, 7)],
-        }
-    correct_ghost = logarithmic_formula('A181078', 4)[4]
-    other_ghost = logarithmic_formula('A181076', 4)[4]
-    assert correct_ghost == 95 and other_ghost == 59
-    print(json.dumps({
-        'arithmetic': 'exact integers and rational numbers',
-        'scope': 'Finite coefficient, Euler-product and congruence checks; the unbounded statements have written proofs in note.tex.',
-        'primes': PRIMES, 'array_rows': [1, 24], 'array_columns': [0, 24],
-        'families': families, 'nonintegral_comparisons': comparisons,
-        'linear_exponent_families': linear_family_checks(),
-        'corrected_A181079_cross_reference': {
-            'index': 4, 'A181079': int(correct_ghost), 'A181077': int(other_ghost),
-            'correct_exponential': 'A181078',
-            'identity': 'sum(A181079(m)*x^m,m>=1)=x*A181078_prime(x)/A181078(x)',
-        },
-    }, indent=2, sort_keys=True))
+    sharp_triples = [(left, right, shift) for left in range(5) for right in range(5)
+                     for shift in range(3) if shift >= 1 or left + right >= 2]
+    sharp_divisibility = 0
+    sharp_scaling = 0
+    for parameters in sharp_triples:
+        coefficients, ghost = exponential(logarithm('binomial', parameters, 16))
+        assert all(value.denominator == 1 and value >= 0 for value in coefficients)
+        assert euler_product(ghost)[0] == coefficients
+        divisibility, scaling = array_checks('binomial', parameters, 24)
+        sharp_divisibility += divisibility
+        sharp_scaling += scaling
+    exclusions = []
+    for parameters, degree, expected in [((0, 0, 0), 3, Fraction(5, 2)),
+                                         ((1, 0, 0), 6, Fraction(327, 2)),
+                                         ((0, 1, 0), 6, Fraction(45, 2))]:
+        logarithmic = logarithm('binomial', parameters, degree)
+        coefficients, ghost = exponential(logarithmic)
+        assert coefficients[degree] == expected
+        assert all(value.denominator == 1 for value in coefficients[:degree])
+        assert direct_exponential(logarithmic) == coefficients
+        exclusions.append({'parameters': parameters, 'first_nonintegral_degree': degree,
+                           'coefficient': str(expected), 'ghost_prefix': [str(value) for value in ghost[1:]],
+                           'coefficient_prefix': [str(value) for value in coefficients[1:]]})
+    logarithmic = logarithm('negative-binomial', (0, 1, 0), 6)
+    coefficients, ghost = exponential(logarithmic)
+    assert coefficients[6] == Fraction(1481, 2)
+    assert all(value.denominator == 1 for value in coefficients[:6])
+    assert direct_exponential(logarithmic) == coefficients
+    correct_ghost = exponential(logarithm('negative-binomial', (1, 1, -1), 4))[1][4]
+    incorrect_ghost = exponential(logarithm('negative-binomial', (1, 0, 0), 4))[1][4]
+    assert correct_ghost == 95 and incorrect_ghost == 59
+    other_correct_ghost = exponential(logarithm('negative-binomial', (0, 1, 1), 4))[1][4]
+    assert other_correct_ghost == 71
+    return {
+        'schema_version': 1, 'arithmetic': 'exact integers and rational numbers; no rounding',
+        'status': 'pass', 'families': reports, 'source_comparisons': comparisons,
+        'source_values_matched': sum(row['matched_values'] for row in comparisons),
+        'primes': PRIMES, 'array_upper_range': [1, 24],
+        'binomial_lower_range': '0 <= k <= n', 'negative_binomial_lower_range': [0, 24],
+        'ghost_congruence_comparisons': total_ghost,
+        'sharp_parameter_checks': {'parameters': sharp_triples, 'degrees': [0, 16],
+                                   'divisibility_comparisons': sharp_divisibility,
+                                   'prime_scaling_comparisons': sharp_scaling},
+        'excluded_parameters': exclusions,
+        'A181074_comparison': {'first_nonintegral_degree': 6, 'coefficient': str(coefficients[6]),
+                               'ghost_prefix': [str(value) for value in ghost[1:]],
+                               'coefficient_prefix': [str(value) for value in coefficients[1:]]},
+        'A181079_companion': {'correct': 'A181078', 'incorrect': 'A181076',
+                             'degree': 4, 'correct_ghost': 95, 'incorrect_ghost': 59},
+        'A181075_companion': {'correct': 'A181074', 'incorrect': 'A181076',
+                             'degree': 4, 'correct_ghost': 71, 'incorrect_ghost': 59},
+        'coverage': 'Finite coefficient, Euler-product, divisibility and congruence checks. '
+                    'The unbounded conclusions have written proofs in note.tex.',
+    }
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path)
+    arguments = parser.parse_args()
+    result = json.dumps(verify(Path(__file__).resolve().parent), indent=2, sort_keys=True) + '\n'
+    if arguments.output:
+        arguments.output.write_text(result)
+    else:
+        print(result, end='')

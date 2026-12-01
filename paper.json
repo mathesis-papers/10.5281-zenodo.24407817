@@ -1,23 +1,23 @@
 {
   "files": {
     "pdf": {
-      "bytes": 89530,
+      "bytes": 93358,
       "matches_public": true,
       "path": "paper.pdf",
-      "public_sha256": "3d543dd925e0538c57b559fbc432ffdfaca7f9c41b8c8cc9fa2af80598a4378e",
-      "sha256": "3d543dd925e0538c57b559fbc432ffdfaca7f9c41b8c8cc9fa2af80598a4378e"
+      "public_sha256": "45823016b4e09144fa64c49fd1feac05c8aa9707b0ac19d7169429b743acd9fb",
+      "sha256": "45823016b4e09144fa64c49fd1feac05c8aa9707b0ac19d7169429b743acd9fb"
     },
     "source": {
-      "bytes": 16697,
+      "bytes": 80190,
       "matches_public": true,
       "path": "source.archive",
-      "public_sha256": "5224bbb10b7fc6365983eb6182c02e615ccb594666b388b84c11a9591a8a7d77",
-      "sha256": "5224bbb10b7fc6365983eb6182c02e615ccb594666b388b84c11a9591a8a7d77"
+      "public_sha256": "6ed1a8053e4dec3b54ce42a015e90cba3ee8665efa9fad797b9ca2bbcd436a88",
+      "sha256": "6ed1a8053e4dec3b54ce42a015e90cba3ee8665efa9fad797b9ca2bbcd436a88"
     }
   },
   "source_identity": "Mathesis public projection",
   "work": {
-    "abstract_text": "We prove Paul D. Hanna's integrality conjecture in OEIS A181080, COMMENTS, first line (2 October 2010), for the series specified in NAME: exp(sum over n>=1 and 0<=k<=n of binomial(n,k)^(n-k+1) x^(n+k)/n) has integer coefficients. Prime-scaling congruences for binomial coefficients imply Dold congruences for its logarithmic derivative. The same argument proves the related assertions for A181070, A181074, A181076, A181078, A181082, A181084 and A166894, and gives integer logarithmic sequences in all eight cases. A linear-exponent extension applies to powers of any nonnegative integral series with constant term one. We also verify Hanna's three nonintegral comparison series and correct the exponential cross-reference in A181079.",
+    "abstract_text": "We prove Paul D. Hanna's integrality conjecture in OEIS A181082, COMMENT, first line (2 October 2010; entry revision 6, 22 September 2025), by prime-scaling congruences and the Dieudonne-Dwork criterion. More generally, for nonnegative integers u,w,c, the ordinary coefficients of exp(sum_{n>=1} sum_{k=0}^n binomial(n,k)^(u(n-k)+wk+c) x^(n+k)/n) are integers if and only if c>=1 or u+w>=2. The same method proves the linked negative-binomial conjectures and Gauss congruences for eight logarithmic companions, confirms three nonintegral comparison series, and corrects two companion cross-references.",
     "authors": [
       {
         "affiliation": "ChronoAI Pte Ltd, Singapore",
@@ -28,39 +28,39 @@
         "name": "Wenlin Zhang"
       }
     ],
-    "concept_doi": "10.5281/zenodo.24407817",
-    "current_version": 2,
-    "doi": "10.5281/zenodo.24407818",
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
     "kind": "note",
     "lean_source": {
-      "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
-      "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181080Integrality.lean"
+      "revision": "710a79fb947375958b6ba56de080a0a961bf9786",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
     },
     "license": "CC-BY-4.0",
     "msc": [],
     "pdf": {
-      "bytes": 89530,
-      "sha256": "3d543dd925e0538c57b559fbc432ffdfaca7f9c41b8c8cc9fa2af80598a4378e",
-      "url": "/api/v1/collected-papers/hanna-a181080-integrality/files/pdf?version=2"
+      "bytes": 93358,
+      "sha256": "45823016b4e09144fa64c49fd1feac05c8aa9707b0ac19d7169429b743acd9fb",
+      "url": "/api/v1/collected-papers/hanna-a181080-integrality/files/pdf?version=3"
     },
-    "previous_version": null,
+    "previous_version": "2",
     "publication": "public",
-    "published_on": "2026-11-22T15:30:13.074747022Z",
+    "published_on": "2026-12-01T00:55:50.167475920Z",
     "record": "hanna-a181080-integrality",
     "repository_name": "10.5281-zenodo.24407817",
     "source": {
-      "bytes": 16697,
-      "sha256": "5224bbb10b7fc6365983eb6182c02e615ccb594666b388b84c11a9591a8a7d77",
-      "url": "/api/v1/collected-papers/hanna-a181080-integrality/files/source?version=2"
+      "bytes": 80190,
+      "sha256": "6ed1a8053e4dec3b54ce42a015e90cba3ee8665efa9fad797b9ca2bbcd436a88",
+      "url": "/api/v1/collected-papers/hanna-a181080-integrality/files/source?version=3"
     },
-    "title": "Proof of Hanna's conjecture in OEIS A181080, COMMENTS, first line: integrality and binomial-power companions",
+    "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
     "versions": [
       {
         "changelog": null,
-        "previous_version": null,
-        "published_on": "2026-11-22T15:30:13.074747022Z",
-        "revision": "2",
-        "version": 2,
+        "previous_version": "2",
+        "published_on": "2026-12-01T00:55:50.167475920Z",
+        "revision": "3",
+        "version": 3,
         "version_label": null
       }
     ],

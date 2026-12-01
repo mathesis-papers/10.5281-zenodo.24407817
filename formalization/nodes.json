@@ -14,17 +14,18 @@
       ],
       "claim": "s1",
       "contributor": null,
-      "identity": "collected:hanna-a181080-integrality:2:s1",
+      "identity": "collected:hanna-a181080-integrality:3:s1",
       "kind": "paper",
       "label": "Theorem",
       "lean_source": {
-        "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
-        "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181080Integrality.lean"
+        "revision": "710a79fb947375958b6ba56de080a0a961bf9786",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
       },
       "lineage": "collected:hanna-a181080-integrality:s1",
       "macros": {
         "\\Q": "\\mathbb Q",
         "\\Z": "\\mathbb Z",
+        "\\leanlink": "\\href{https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA#1Integrality.lean}{\\texttt{HannaA#1Integrality.result}}",
         "\\vp": "v_p"
       },
       "next_step": "Formalization work is coordinated through the shared requests.",
@@ -33,12 +34,12 @@
       "receipt": null,
       "record": "hanna-a181080-integrality",
       "scope": "in_scope",
-      "statement": "The series $A(x)$ in \\eqref{eq:main} belongs to $1+x\\Z[[x]]$.",
+      "statement": "For $u,w,c\\in\\Z_{\\geq0}$,\n\\[\n A_{u,w,c}\\in1+x\\Z[[x]]\n       \\quad\\Longleftrightarrow\\quad c\\geq1\\ \\text{or}\\ u+w\\geq2.\n\\]\nAll coefficients in the integral cases are nonnegative.",
       "status": "preparing",
       "target_digest": null,
-      "title": "Proof of Hanna's conjecture in OEIS A181080, COMMENTS, first line: integrality and binomial-power companions",
+      "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
       "toolchain": null,
-      "version": 2,
+      "version": 3,
       "work": "hanna-a181080-integrality"
     },
     {
@@ -55,17 +56,18 @@
       ],
       "claim": "s2",
       "contributor": null,
-      "identity": "collected:hanna-a181080-integrality:2:s2",
+      "identity": "collected:hanna-a181080-integrality:3:s2",
       "kind": "paper",
       "label": "Lemma",
       "lean_source": {
-        "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
-        "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181080Integrality.lean"
+        "revision": "710a79fb947375958b6ba56de080a0a961bf9786",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
       },
       "lineage": "collected:hanna-a181080-integrality:s2",
       "macros": {
         "\\Q": "\\mathbb Q",
         "\\Z": "\\mathbb Z",
+        "\\leanlink": "\\href{https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA#1Integrality.lean}{\\texttt{HannaA#1Integrality.result}}",
         "\\vp": "v_p"
       },
       "next_step": "Formalization work is coordinated through the shared requests.",
@@ -74,12 +76,12 @@
       "receipt": null,
       "record": "hanna-a181080-integrality",
       "scope": "in_scope",
-      "statement": "Suppose integers $c_m$, $m\\geq1$, satisfy\n\\begin{equation}\n c_{pm}\\equiv c_m\\pmod{p^{\\vp(m)+1}}\n \\qquad(p\\text{ prime},\\ m\\geq1).\n\\end{equation}\nThen $\\exp(\\sum_{m\\geq1}c_mx^m/m)$ has integer coefficients.",
+      "statement": "If $f\\in x\\Q[[x]]$ and $f(x^p)-pf(x)\\in px\\Z_{(p)}[[x]]$\nfor every prime $p$, then $\\exp f\\in1+x\\Z[[x]]$.",
       "status": "preparing",
       "target_digest": null,
-      "title": "Proof of Hanna's conjecture in OEIS A181080, COMMENTS, first line: integrality and binomial-power companions",
+      "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
       "toolchain": null,
-      "version": 2,
+      "version": 3,
       "work": "hanna-a181080-integrality"
     },
     {
@@ -96,17 +98,18 @@
       ],
       "claim": "s3",
       "contributor": null,
-      "identity": "collected:hanna-a181080-integrality:2:s3",
+      "identity": "collected:hanna-a181080-integrality:3:s3",
       "kind": "paper",
       "label": "Lemma",
       "lean_source": {
-        "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
-        "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181080Integrality.lean"
+        "revision": "710a79fb947375958b6ba56de080a0a961bf9786",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
       },
       "lineage": "collected:hanna-a181080-integrality:s3",
       "macros": {
         "\\Q": "\\mathbb Q",
         "\\Z": "\\mathbb Z",
+        "\\leanlink": "\\href{https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA#1Integrality.lean}{\\texttt{HannaA#1Integrality.result}}",
         "\\vp": "v_p"
       },
       "next_step": "Formalization work is coordinated through the shared requests.",
@@ -115,12 +118,12 @@
       "receipt": null,
       "record": "hanna-a181080-integrality",
       "scope": "in_scope",
-      "statement": "For $U(t)\\in\\Z[[t]]$, write $B(n,k)=[t^k]U(t)^n$. For $n\\geq1$, $k\\geq0$\nand every prime $p$,\n\\begin{equation}\n n\\mid kB(n,k),\\qquad\n B(pn,pk)\\equiv B(n,k)\\pmod{p^{\\vp(n)+1}}.\n\\end{equation}\nIn particular, these statements hold for $B(n,k)=\\binom nk$ and\n$B(n,k)=\\binom{n+k-1}{k}$.",
+      "statement": "Let $F(n,k)\\in\\Z$ for $n\\geq1$, $k\\geq0$. Suppose that\n\\begin{align}\n n&\\mid kF(n,k),\\\\\n F(pn,pk)&\\equiv F(n,k)\\pmod{p^{v_p(n)+1}}\n                    &&(p\\text{ prime}).\n\\end{align}\nThen $\\exp(\\sum_{n\\geq1,k\\geq0}F(n,k)x^{n+k}/n)$ has integer coefficients.",
       "status": "preparing",
       "target_digest": null,
-      "title": "Proof of Hanna's conjecture in OEIS A181080, COMMENTS, first line: integrality and binomial-power companions",
+      "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
       "toolchain": null,
-      "version": 2,
+      "version": 3,
       "work": "hanna-a181080-integrality"
     },
     {
@@ -137,17 +140,18 @@
       ],
       "claim": "s4",
       "contributor": null,
-      "identity": "collected:hanna-a181080-integrality:2:s4",
+      "identity": "collected:hanna-a181080-integrality:3:s4",
       "kind": "paper",
       "label": "Lemma",
       "lean_source": {
-        "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
-        "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181080Integrality.lean"
+        "revision": "710a79fb947375958b6ba56de080a0a961bf9786",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
       },
       "lineage": "collected:hanna-a181080-integrality:s4",
       "macros": {
         "\\Q": "\\mathbb Q",
         "\\Z": "\\mathbb Z",
+        "\\leanlink": "\\href{https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA#1Integrality.lean}{\\texttt{HannaA#1Integrality.result}}",
         "\\vp": "v_p"
       },
       "next_step": "Formalization work is coordinated through the shared requests.",
@@ -156,12 +160,12 @@
       "receipt": null,
       "record": "hanna-a181080-integrality",
       "scope": "in_scope",
-      "statement": "Let $n\\geq1$, $b,t\\geq0$ be integers with $n\\mid tb$. Then\n\\begin{equation}\n b^{pt+1}\\equiv b^{t+1}\\pmod{p^{\\vp(n)+1}}\n \\quad(p\\text{ prime}).\n\\end{equation}\nAlso, if $e\\geq n$ and $n\\mid eb$, then\n\\begin{equation}\n b^{pe}\\equiv b^e\\pmod{p^{\\vp(n)+1}}.\n\\end{equation}",
+      "statement": "For $U(z)\\in\\Z[[z]]$, define $B(n,k)=[z^k]U(z)^n$.\nFor $n\\geq1$, $k\\geq0$ and every prime $p$,\n\\begin{equation}\n n\\mid kB(n,k),\\qquad\n B(pn,pk)\\equiv B(n,k)\\pmod{p^{v_p(n)+1}}.\n\\end{equation}\nIn particular this holds for $\\binom nk$ and $\\binom{n+k-1}{k}$.",
       "status": "preparing",
       "target_digest": null,
-      "title": "Proof of Hanna's conjecture in OEIS A181080, COMMENTS, first line: integrality and binomial-power companions",
+      "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
       "toolchain": null,
-      "version": 2,
+      "version": 3,
       "work": "hanna-a181080-integrality"
     },
     {
@@ -178,17 +182,18 @@
       ],
       "claim": "s5",
       "contributor": null,
-      "identity": "collected:hanna-a181080-integrality:2:s5",
+      "identity": "collected:hanna-a181080-integrality:3:s5",
       "kind": "paper",
-      "label": "Lemma",
+      "label": "Corollary",
       "lean_source": {
-        "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
-        "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181080Integrality.lean"
+        "revision": "710a79fb947375958b6ba56de080a0a961bf9786",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
       },
       "lineage": "collected:hanna-a181080-integrality:s5",
       "macros": {
         "\\Q": "\\mathbb Q",
         "\\Z": "\\mathbb Z",
+        "\\leanlink": "\\href{https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA#1Integrality.lean}{\\texttt{HannaA#1Integrality.result}}",
         "\\vp": "v_p"
       },
       "next_step": "Formalization work is coordinated through the shared requests.",
@@ -197,12 +202,12 @@
       "receipt": null,
       "record": "hanna-a181080-integrality",
       "scope": "in_scope",
-      "statement": "Let $F(n,k)\\in\\Z$ for $n\\geq1$, $k\\geq0$. Suppose\n\\begin{equation}\n n\\mid kF(n,k),\\qquad\n F(pn,pk)\\equiv F(n,k)\\pmod{p^{\\vp(n)+1}}\n\\end{equation}\nfor every prime $p$. Then\n$\\exp(\\sum_{n\\geq1,k\\geq0}F(n,k)x^{n+k}/n)\\in1+x\\Z[[x]]$.",
+      "statement": "Put $B(n,k)=\\binom{n+k-1}{k}$ for $n\\geq1,k\\geq0$.\nEach of the series\n\\[\n \\exp\\left(\\sum_{n\\geq1,k\\geq0}B(n,k)^{e(n,k)}\\frac{x^{n+k}}n\\right),\n \\qquad e(n,k)=k+1,\\ n,\\ n+k-1,\n\\]\nhas nonnegative integer coefficients. These are the conjectures\nA181074, A181076 and A181078, respectively \\cite{negative}.",
       "status": "preparing",
       "target_digest": null,
-      "title": "Proof of Hanna's conjecture in OEIS A181080, COMMENTS, first line: integrality and binomial-power companions",
+      "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
       "toolchain": null,
-      "version": 2,
+      "version": 3,
       "work": "hanna-a181080-integrality"
     },
     {
@@ -219,17 +224,18 @@
       ],
       "claim": "s6",
       "contributor": null,
-      "identity": "collected:hanna-a181080-integrality:2:s6",
+      "identity": "collected:hanna-a181080-integrality:3:s6",
       "kind": "paper",
       "label": "Corollary",
       "lean_source": {
-        "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
-        "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181080Integrality.lean"
+        "revision": "710a79fb947375958b6ba56de080a0a961bf9786",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
       },
       "lineage": "collected:hanna-a181080-integrality:s6",
       "macros": {
         "\\Q": "\\mathbb Q",
         "\\Z": "\\mathbb Z",
+        "\\leanlink": "\\href{https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA#1Integrality.lean}{\\texttt{HannaA#1Integrality.result}}",
         "\\vp": "v_p"
       },
       "next_step": "Formalization work is coordinated through the shared requests.",
@@ -238,12 +244,12 @@
       "receipt": null,
       "record": "hanna-a181080-integrality",
       "scope": "in_scope",
-      "statement": "Let $U(t)\\in\\Z_{\\geq0}[[t]]$, $U(0)=1$, and put\n$B(n,k)=[t^k]U(t)^n$. The series\n\\[\n \\exp\\!\\left(\\sum_{n\\geq1,k\\geq0}\n B(n,k)^{rn+sk+\\delta}\\frac{x^{n+k}}n\\right)\n\\]\nhas integer coefficients in each of the following ranges of integer parameters:\n\\[\n\\begin{array}{c|c}\n\\delta\\geq1 & r,s\\geq0\\\\\n\\delta=0 & r\\geq1,\\ s\\geq0\\\\\n\\delta=-1 & r,s\\geq1.\n\\end{array}\n\\]\nAll exponents are nonnegative. In the third range the exponent can vanish\nonly at $n=1,k=0,r=1$, where $B(n,0)=1$.",
+      "statement": "Let $U(z)\\in\\Z_{\\geq0}[[z]]$ with $U(0)=1$, and put\n$B(n,k)=[z^k]U(z)^n$. The series\n\\[\n \\exp\\left(\\sum_{n\\geq1,k\\geq0}\n       B(n,k)^{rn+sk+\\delta}\\frac{x^{n+k}}n\\right)\n\\]\nhas nonnegative integer coefficients in each of these integer ranges:\n$\\delta\\geq1$, $r,s\\geq0$;\n$\\delta=0$, $r\\geq1$, $s\\geq0$; and\n$\\delta=-1$, $r,s\\geq1$.",
       "status": "preparing",
       "target_digest": null,
-      "title": "Proof of Hanna's conjecture in OEIS A181080, COMMENTS, first line: integrality and binomial-power companions",
+      "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
       "toolchain": null,
-      "version": 2,
+      "version": 3,
       "work": "hanna-a181080-integrality"
     },
     {
@@ -260,17 +266,18 @@
       ],
       "claim": "s7",
       "contributor": null,
-      "identity": "collected:hanna-a181080-integrality:2:s7",
+      "identity": "collected:hanna-a181080-integrality:3:s7",
       "kind": "paper",
       "label": "Corollary",
       "lean_source": {
-        "revision": "abb48f723fe221da235c625800ba0d2ca1755296",
-        "url": "https://github.com/the-omega-institute/trureturing/blob/abb48f723fe221da235c625800ba0d2ca1755296/D5/S1/Recurrence/Algebraic/HannaA181080Integrality.lean"
+        "revision": "710a79fb947375958b6ba56de080a0a961bf9786",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
       },
       "lineage": "collected:hanna-a181080-integrality:s7",
       "macros": {
         "\\Q": "\\mathbb Q",
         "\\Z": "\\mathbb Z",
+        "\\leanlink": "\\href{https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA#1Integrality.lean}{\\texttt{HannaA#1Integrality.result}}",
         "\\vp": "v_p"
       },
       "next_step": "Formalization work is coordinated through the shared requests.",
@@ -279,12 +286,54 @@
       "receipt": null,
       "record": "hanna-a181080-integrality",
       "scope": "in_scope",
-      "statement": "The seven companion exponentials in Table~\\ref{tab:families} have\ninteger coefficients. In each of its eight rows the sequence\n$c_m=m[x^m]\\log A(x)$ is the indicated integer sequence and satisfies\n\\eqref{eq:dold}.",
+      "statement": "For each integral series above, put $g_m=m[x^m]\\log A$.\nThen $g_m\\in\\Z$ and, for every prime $p$ and $m\\geq1$,\n\\begin{equation}\n g_{pm}\\equiv g_m\\pmod{p^{v_p(m)+1}}.\n\\end{equation}",
       "status": "preparing",
       "target_digest": null,
-      "title": "Proof of Hanna's conjecture in OEIS A181080, COMMENTS, first line: integrality and binomial-power companions",
+      "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
       "toolchain": null,
-      "version": 2,
+      "version": 3,
+      "work": "hanna-a181080-integrality"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s8",
+      "contributor": null,
+      "identity": "collected:hanna-a181080-integrality:3:s8",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "710a79fb947375958b6ba56de080a0a961bf9786",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA181082Integrality.lean"
+      },
+      "lineage": "collected:hanna-a181080-integrality:s8",
+      "macros": {
+        "\\Q": "\\mathbb Q",
+        "\\Z": "\\mathbb Z",
+        "\\leanlink": "\\href{https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA#1Integrality.lean}{\\texttt{HannaA#1Integrality.result}}",
+        "\\vp": "v_p"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hanna-a181080-integrality",
+      "scope": "in_scope",
+      "statement": "The eight pairs in Table~\\ref{tab:coverage} have the stated logarithmic\nrelation, and every logarithmic entry satisfies \\eqref{eq:gauss}.\nIn A181079 the FORMULA sentence ``Logarithmic derivative of A181076''\nmust instead name A181078. In A181075, CROSSREFS, ``A181076 (exp)''\nmust instead name A181074.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A sharp affine-exponent criterion for Hanna's binomial-power integrality conjectures",
+      "toolchain": null,
+      "version": 3,
       "work": "hanna-a181080-integrality"
     }
   ]

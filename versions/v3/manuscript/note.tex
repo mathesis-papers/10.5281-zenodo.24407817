@@ -1,0 +1,441 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,allcolors=blue,breaklinks=true]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vp}{v_p}
+\newcommand{\leanlink}[1]{\href{https://github.com/the-omega-institute/trureturing/blob/710a79fb947375958b6ba56de080a0a961bf9786/D5/S1/Recurrence/Algebraic/HannaA#1Integrality.lean}{\texttt{HannaA#1Integrality.result}}}
+\title{A sharp affine-exponent criterion for Hanna's\newline binomial-power integrality conjectures}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{15 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Paul D. Hanna's integrality conjecture in OEIS A181082,
+COMMENT, first line (2 October 2010; entry revision 6, 22 September 2025),
+by prime-scaling congruences and the Dieudonn\'e--Dwork criterion.
+More generally, for nonnegative integers $u,w,c$, the ordinary coefficients of
+\(\exp(\sum_{n\geq1}\sum_{k=0}^n\binom nk^{u(n-k)+wk+c}x^{n+k}/n)\)
+are integers if and only if $c\geq1$ or $u+w\geq2$.
+The same method proves the linked negative-binomial conjectures and
+Gauss congruences for eight logarithmic companions, confirms three
+nonintegral comparison series, and corrects two companion cross-references.
+\end{abstract}
+
+\section{Hanna's conjecture and the sharp criterion}
+Hanna's entry A181082 defines
+\begin{equation}\label{eq:posed}
+ A(x)=\exp\left(\sum_{n\geq1}\sum_{k=0}^n
+          \binom nk^{n+k}\frac{x^{n+k}}n\right)
+       =1+x+2x^2+6x^3+34x^4+375x^5+\cdots
+\end{equation}
+and states, ``Conjecture: this sequence consists entirely of integers''
+\cite{hanna82}. All series here are formal, and coefficients are ordinary
+coefficients in $\Q[[x]]$. A sum indexed by $n\geq1,k\geq0$ is locally
+finite after multiplication by $x^{n+k}$: in degree $m$ only $n+k=m$
+contributes. Thus no analytic convergence assumption is required.
+
+For nonnegative integers $u,w,c$, put
+\[
+ e(n,k)=u(n-k)+wk+c,\quad
+ L_{u,w,c}(x)=\sum_{n\geq1}\sum_{k=0}^n
+       \binom nk^{e(n,k)}\frac{x^{n+k}}n,\quad
+ A_{u,w,c}=\exp L_{u,w,c}.
+\]
+Every base in this sum is a positive integer, including the endpoint
+values $\binom n0=\binom nn=1$, so a zero exponent is unambiguous.
+\begin{theorem}\label{thm:main}
+For $u,w,c\in\Z_{\geq0}$,
+\[
+ A_{u,w,c}\in1+x\Z[[x]]
+       \quad\Longleftrightarrow\quad c\geq1\ \text{or}\ u+w\geq2.
+\]
+All coefficients in the integral cases are nonnegative.
+\end{theorem}
+The sufficient ranges include $c\geq1$, and $c=0$ with both slopes
+positive. The sharp boundary also includes the one-sided exponents $sk$
+and $s(n-k)$ for every $s\geq2$, but excludes their first powers.
+In particular, \eqref{eq:posed} has parameters $(1,2,0)$.
+
+The difficulty is the denominator $n$, rather than the integer
+numerators of the logarithm. The classical Dieudonn\'e--Dwork criterion
+detects integrality after exponentiation; a convenient formulation is
+Krattenthaler--M\"uller \cite[Lemma 1]{km}. The equivalent
+Euler-product and Dold-congruence framework is described by
+Byszewski--Graff--Ward \cite[Theorem 2.5 and Lemma 2.6]{bgw};
+Moree's Witt transform \cite[Theorems 2 and 4]{moree} supplies related
+formal-series integrality results. Those general results give the
+integrality mechanism. The varying-exponent congruence and its exact
+parameter boundary are established below, including the prime $2$.
+
+\section{Denominators and prime scaling}
+For a prime $p$, write $\Z_{(p)}$ for the rational numbers with reduced
+denominator coprime to $p$, and $v_p(a)$ for the exponent of $p$ in a
+positive integer $a$. Congruences between series are coefficientwise.
+\begin{lemma}[Dieudonn\'e--Dwork, sufficient direction]\label{lem:dwork}
+If $f\in x\Q[[x]]$ and $f(x^p)-pf(x)\in px\Z_{(p)}[[x]]$
+for every prime $p$, then $\exp f\in1+x\Z[[x]]$.
+\end{lemma}
+\begin{proof}
+Fix $p$ and set $R=\Z_{(p)}$. For $h\in xR[[x]]$, we have
+$\exp(ph)\in1+pxR[[x]]$, since
+$v_p(p^j/j!)=j-\sum_{r\geq1}\lfloor j/p^r\rfloor\geq1$ for $j\geq1$.
+Writing $G=\exp f=\sum_{m\geq0}a_mx^m$ gives
+$G(x)^p=G(x^p)U(x)$ with $U\in1+pxR[[x]]$.
+Induct on $m\geq1$, with $a_0=1$, and let $T=\sum_{i<m}a_ix^i$.
+Degree $m$ in this identity is
+\[
+ pa_m+[x^m]T(x)^p=[x^m](G(x^p)U(x)).
+\]
+All coefficients on the right have indices less than $m$ in $G$.
+Modulo $pR$ the right side is $a_{m/p}$ if $p\mid m$, and zero
+otherwise; the same is true of $[x^m]T(x)^p$ by Frobenius.
+Consequently $pa_m\in pR$, so $a_m\in R$. A rational number in every
+$\Z_{(p)}$ is an integer.
+\end{proof}
+
+\begin{lemma}[An array criterion]\label{lem:criterion}
+Let $F(n,k)\in\Z$ for $n\geq1$, $k\geq0$. Suppose that
+\begin{align}
+ n&\mid kF(n,k),\label{eq:div}\\
+ F(pn,pk)&\equiv F(n,k)\pmod{p^{v_p(n)+1}}
+                    &&(p\text{ prime}).\label{eq:cong}
+\end{align}
+Then $\exp(\sum_{n\geq1,k\geq0}F(n,k)x^{n+k}/n)$ has integer coefficients.
+\end{lemma}
+\begin{proof}
+Call the logarithm $f$. Pair $(n,k)$ in $f(x^p)$ with $(pn,pk)$ in
+$pf(x)$; the difference has coefficient $(F(n,k)-F(pn,pk))/n$,
+which lies in $p\Z_{(p)}$ by \eqref{eq:cong}.
+Unpaired terms in $-pf(x)$ have indices not both divisible by $p$.
+If $p\nmid n$ their coefficients already lie in $p\Z_{(p)}$.
+If $p\mid n$ and $p\nmid k$, condition \eqref{eq:div} implies
+$p^{v_p(n)}\mid F(n,k)$, with the same conclusion.
+The pairing is finite in each degree, so Lemma~\ref{lem:dwork} applies.
+\end{proof}
+
+\begin{lemma}[Coefficient arrays]\label{lem:array}
+For $U(z)\in\Z[[z]]$, define $B(n,k)=[z^k]U(z)^n$.
+For $n\geq1$, $k\geq0$ and every prime $p$,
+\begin{equation}\label{eq:base}
+ n\mid kB(n,k),\qquad
+ B(pn,pk)\equiv B(n,k)\pmod{p^{v_p(n)+1}}.
+\end{equation}
+In particular this holds for $\binom nk$ and $\binom{n+k-1}{k}$.
+\end{lemma}
+\begin{proof}
+For $k>0$ take degree $k-1$ in $(U^n)'=nU^{n-1}U'$;
+for $k=0$ the divisibility is immediate.
+Frobenius gives $U(z)^p\equiv U(z^p)\pmod p$.
+If $V\equiv W\pmod{p^r}$, $r\geq1$, the binomial expansion of
+$(W+p^rD)^p$ gives $V^p\equiv W^p\pmod{p^{r+1}}$:
+the intermediate terms contain an extra $p$, and $rp\geq r+1$.
+Write $n=p^a t$, $p\nmid t$. Apply this observation $a$ times and
+then raise to the $t$th power. This gives
+$U(z)^{pn}\equiv U(z^p)^n\pmod{p^{a+1}}$.
+Take degree $pk$. The two specializations use $U=1+z$ and $U=(1-z)^{-1}$.
+\end{proof}
+
+\section{Proof of the sharp criterion}
+\begin{proof}[Sufficiency in Theorem~\ref{thm:main}]
+Set $F(n,k)=\binom nk^{e(n,k)}$ for $0\leq k\leq n$, and set
+$F(n,k)=0$ for $k>n$. For interior indices the exponent is positive
+in every proposed integral case, so \eqref{eq:div} follows from
+$n\mid k\binom nk$. At $k=0,n$ it follows directly, even if the exponent
+is zero. Outside the support both array conditions are automatic.
+
+Fix $p,n,k$ in the support and put
+\[
+ a=v_p(n),\quad q=p^{a+1},\quad b=\binom nk,\quad
+ \ell=u(n-k)+wk.
+\]
+By Lemma~\ref{lem:array}, $\binom{pn}{pk}\equiv b\pmod q$.
+It remains to prove $b^{p\ell+c}\equiv b^{\ell+c}\pmod q$.
+If $p\nmid b$, then $n\mid kb$ gives $p^a\mid k$, hence
+$p^a\mid\ell$. Euler's theorem modulo $p^{a+1}$ applies to the
+exponent difference $(p-1)\ell$, including $\ell=0$.
+
+If $p\mid b$, let $h=v_p(b)\geq1$; necessarily $0<k<n$.
+When $c\geq1$ and $\ell=0$ the exponents are equal.
+When $c\geq1$ and $\ell>0$, the identity
+$\ell=un+(w-u)k$ gives $n\mid\ell b$. Since
+$v_p(\ell)\leq\ell-1$,
+\[
+ (\ell+c)h\geq(\ell+1)h\geq v_p(\ell)+h+1\geq a+1.
+\]
+Thus both powers vanish modulo $q$.
+
+It remains to treat $c=0$, $u+w\geq2$. If $u,w\geq1$, then
+$\ell\geq n\geq a+1$, and again both powers vanish modulo $q$.
+Otherwise one slope is zero and the other, say $s$, is at least $2$.
+Put $d=k$ when $u=0$, and $d=n-k$ when $w=0$.
+Then $d\geq1$, $\ell=sd\geq2d$, and $n\mid db$. Therefore
+\[
+ a\leq v_p(d)+h,\qquad
+ \ell h\geq2dh\geq h+d\geq h+v_p(d)+1\geq a+1.
+\]
+Here $v_p(d)\leq d-1$, and $2dh\geq h+d$ for $d,h\geq1$.
+This proves \eqref{eq:cong} in all cases. Lemma~\ref{lem:criterion}
+gives integrality. The logarithm has nonnegative coefficients,
+so its exponential does also.
+\end{proof}
+
+For necessity, the only remaining triples are $(0,0,0)$, $(1,0,0)$
+and $(0,1,0)$. The first has logarithmic coefficients
+$1,3/2,5/6$ in degrees $1,2,3$; its exponential has coefficient
+$5/2$ in degree $3$. For the other two, write
+$g_m=m[x^m]\log A$ and $a_m=[x^m]A$. The exact recurrence
+\begin{equation}\label{eq:recurrence}
+ a_0=1,\qquad ma_m=\sum_{j=1}^m g_j a_{m-j}
+\end{equation}
+and direct substitution in the finite logarithmic sums give
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Exponent & $(g_1,\ldots,g_6)$ & $(a_1,\ldots,a_6)$\\\midrule
+$n-k$ & $(1,3,4,15,86,807)$ & $(1,2,3,7,25,327/2)$\\
+$k$ & $(1,3,4,7,21,63)$ & $(1,2,3,5,10,45/2)$\\\bottomrule
+\end{tabular}
+\end{center}
+These computations prove nonintegrality and complete necessity.
+They confirm, rather than contradict, the nonintegrality assertions
+in the COMMENT fields of A181080 and A181070 \cite{hanna80,hanna70}.
+
+\section{Negative-binomial siblings and logarithmic consequences}
+\begin{corollary}\label{cor:negative}
+Put $B(n,k)=\binom{n+k-1}{k}$ for $n\geq1,k\geq0$.
+Each of the series
+\[
+ \exp\left(\sum_{n\geq1,k\geq0}B(n,k)^{e(n,k)}\frac{x^{n+k}}n\right),
+ \qquad e(n,k)=k+1,\ n,\ n+k-1,
+\]
+has nonnegative integer coefficients. These are the conjectures
+A181074, A181076 and A181078, respectively \cite{negative}.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:array} gives both base conditions \eqref{eq:base}.
+For $e=k+1$, use the $c\geq1$ exponent argument above with $\ell=k$.
+For $e=n$, a unit base uses Euler's theorem, while a nonunit base
+has $nv_p(B)\geq n\geq v_p(n)+1$.
+For $e=n+k-1$, the case $k=0$ has base $1$. Otherwise $e\geq n$;
+in the unit case $p^{v_p(n)}\mid k$, so $p^{v_p(n)}\mid n+k$,
+and the exponent difference $(p-1)(n+k)$ is a multiple of the totient.
+In the nonunit case both powers vanish by $e\geq n\geq v_p(n)+1$.
+Thus \eqref{eq:cong} holds in every case, and \eqref{eq:div} follows
+from positive exponents except at $n=1,k=0$, where it is immediate.
+Apply Lemma~\ref{lem:criterion}; positivity follows as before.
+\end{proof}
+
+The exponent-$k$ comparison in A181074 is also nonintegral. Its first
+six logarithmic coefficients multiplied by their degrees are
+$(1,3,7,27,231,4038)$; recurrence \eqref{eq:recurrence} gives
+$(a_1,\ldots,a_6)=(1,2,4,11,59,1481/2)$.
+Thus all three source comparison assertions are proved by explicit
+finite witnesses; no integral variant was conjectured for these exponents.
+
+The coefficient-array method also gives a broader linear-exponent
+consequence, of which the negative-binomial examples are special cases.
+\begin{corollary}\label{cor:general}
+Let $U(z)\in\Z_{\geq0}[[z]]$ with $U(0)=1$, and put
+$B(n,k)=[z^k]U(z)^n$. The series
+\[
+ \exp\left(\sum_{n\geq1,k\geq0}
+       B(n,k)^{rn+sk+\delta}\frac{x^{n+k}}n\right)
+\]
+has nonnegative integer coefficients in each of these integer ranges:
+$\delta\geq1$, $r,s\geq0$;
+$\delta=0$, $r\geq1$, $s\geq0$; and
+$\delta=-1$, $r,s\geq1$.
+\end{corollary}
+\begin{proof}
+Put $t=rn+sk$ and $b=B(n,k)$, so $n\mid tb$ by
+Lemma~\ref{lem:array}. Replace $B(pn,pk)$ by $b$ modulo
+$p^{v_p(n)+1}$ using that lemma. For $\delta\geq1$, the proof of
+Theorem~\ref{thm:main} with $\ell=t,c=\delta$ applies. If $b=0$,
+the positive powers on both sides vanish; if $t=0$, their exponents
+are equal. For $\delta=0$, $t\geq n$ handles nonunits by vanishing,
+and units by Euler's theorem and $p^{v_p(n)}\mid t$.
+For $\delta=-1$, $k=0$ has base $1$. For $k>0$, $t-1\geq n$,
+so nonunits again vanish, while units use the exponent difference
+$(p-1)t$. The exponent is positive except possibly when $n=1,k=0$,
+where the base is $1$; hence $n\mid k b^{t+\delta}$ as well.
+Lemma~\ref{lem:criterion} completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:ghost}
+For each integral series above, put $g_m=m[x^m]\log A$.
+Then $g_m\in\Z$ and, for every prime $p$ and $m\geq1$,
+\begin{equation}\label{eq:gauss}
+ g_{pm}\equiv g_m\pmod{p^{v_p(m)+1}}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Every $A\in1+x\Z[[x]]$ has a unique product
+$A=\prod_{d\geq1}(1-x^d)^{-b_d}$ with $b_d\in\Z$:
+after the lower factors are removed, the coefficient of $x^d$
+uniquely determines $b_d$. All integer powers of $1-x^d$ have
+integer coefficients. Taking logarithmic derivatives gives
+$g_m=\sum_{d\mid m}db_d$. If $m=p^a t$, $p\nmid t$, then
+$g_{pm}-g_m=\sum_{d\mid t}p^{a+1}db_{p^{a+1}d}$.
+These are Gauss congruences in the terminology of \cite[Section 1]{bhs}.
+\end{proof}
+
+\begin{corollary}\label{cor:source}
+The eight pairs in Table~\ref{tab:coverage} have the stated logarithmic
+relation, and every logarithmic entry satisfies \eqref{eq:gauss}.
+In A181079 the FORMULA sentence ``Logarithmic derivative of A181076''
+must instead name A181078. In A181075, CROSSREFS, ``A181076 (exp)''
+must instead name A181074.
+\end{corollary}
+\begin{proof}
+For any row with exponent $e$ and base $B$, collecting degree $m$ gives
+\begin{equation}\label{eq:ghost}
+ g_m=\sum_k\frac{m}{m-k}B(m-k,k)^{e(m-k,k)},\qquad
+ x\frac{A'(x)}{A(x)}=\sum_{m\geq1}g_mx^m.
+\end{equation}
+For binomial rows $0\leq k\leq\lfloor m/2\rfloor$;
+for negative-binomial rows $0\leq k\leq m-1$ and the base becomes
+$\binom{m-1}{k}$. These are precisely the defining sums in the
+companion entries \cite{logs}. The parameter triples in the table
+give the five binomial cases, and Corollary~\ref{cor:negative}
+gives the other three. Corollary~\ref{cor:ghost} applies to each.
+In degree $4$, A181079 has $g_4=95$, whereas A181077, the companion
+of A181076, has $g_4=59$. The replacement identity follows for all
+degrees from \eqref{eq:ghost}, not just from these different values.
+Likewise A181075 has $g_4=71$, not A181077's $59$, and
+\eqref{eq:ghost} identifies its exponential as A181074 in every degree.
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}llll@{}}\toprule
+Exponential & Parameters or base and exponent & Companion & Coverage\\\midrule
+A181082 & $(u,w,c)=(1,2,0)$ & A181083 & Proved\\
+A181080 & $(1,0,1)$ & A181081 & Proved\\
+A181084 & $(1,2,1)$ & A181085 & Proved\\
+A181070 & $(0,1,1)$ & A181071 & Proved\\
+A166894 & $(1,1,0)$ & A166895 & Assertion proved\\
+A181074 & $\binom{n+k-1}{k}^{k+1}$ & A181075 & Proved\\
+A181076 & $\binom{n+k-1}{k}^{n}$ & A181077 & Proved\\
+A181078 & $\binom{n+k-1}{k}^{n+k-1}$ & A181079 & Proved\\\bottomrule
+\end{tabular}
+\caption{Each COMMENT conjecture is the same integer-coefficient
+assertion quoted in Section 1; A166894 asserts it in NAME instead
+\cite{hanna84,hanna894}.
+The displayed powers are the logarithmic numerators. Every companion's
+defining sum is proved integral; the Gauss congruences are additional
+consequences, not assertions posed by those entries.}\label{tab:coverage}
+\end{table}
+
+Additional source coverage is as follows.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}@{}}\toprule
+Source item and locator & Conclusion\\\midrule
+A181070, A181080, A181074, COMMENT comparison &
+Nonintegrality assertions proved; degree-six values $45/2$, $327/2$, $1481/2$.\\
+A181079, FORMULA, companion sentence & Refuted-and-corrected by
+Corollary~\ref{cor:source}; the companion is A181078, not A181076.\\
+A181075, CROSSREFS, exponential link & Refuted-and-corrected by
+Corollary~\ref{cor:source}; the exponential is A181074, not A181076.\\
+Unrestricted affine exponents & Not asserted in the source;
+fails for $(0,0,0)$, $(1,0,0)$, $(0,1,0)$. Theorem~\ref{thm:main}
+gives the exact replacement criterion.\\
+A166895, FORMULA, Kotesovec's limit (20 November 2024) &
+Not covered: a separate asymptotic assertion, not an integrality problem.\\
+A181072 and A181073, NAME & Not covered: the linked entries concern
+random walks and permutations, respectively, not these exponentials
+\cite{misc}.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Written, formal and finite scope}
+Theorem~\ref{thm:main}, its sharpness witnesses and
+Corollaries~\ref{cor:negative}--\ref{cor:source} have the written proofs
+above. At the pinned source revision the following Lean declarations
+express the individual all-degree integrality statements:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Declaration (linked to its source file) & Literal exponential\\\midrule
+\leanlink{181082} & A181082\\
+\leanlink{181080} & A181080\\
+\leanlink{181084} & A181084\\
+\leanlink{181070} & A181070\\
+\leanlink{181074} & A181074\\
+\leanlink{181076} & A181076\\
+\leanlink{181078} & A181078\\\bottomrule
+\end{tabular}
+\end{center}
+The common namespace prefix is \texttt{D5.S1.Recurrence.Algebraic.}
+Each \texttt{result} proves that every ordinary coefficient of its
+literal formal exponential, including degree zero, is the image of an
+integer. In the A181070 file, \texttt{coefficientDivisibility} and
+\texttt{coeffLift} give the two base-array properties, and
+\texttt{integralGeneric} gives integrality for nonnegative integer
+arrays satisfying \eqref{eq:div}--\eqref{eq:cong}.
+The sharp parameter classification, the A166894 specialization,
+the companion congruences and the source correction have the written
+proofs here; they are not the conclusions of those seven \texttt{result}
+declarations. The accompanying \texttt{verify.py} supplies finite
+exact-integer and rational checks with explicit ranges and deterministic
+outputs in \texttt{verification.json}.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{hanna82} P. D. Hanna, OEIS A181082, COMMENT and NAME,
+2 October 2010; revision 6, 22 September 2025.
+\url{https://oeis.org/A181082}.
+\bibitem{hanna80} P. D. Hanna, OEIS A181080, NAME and COMMENT,
+2 October 2010; revision 6, 22 September 2025.
+\url{https://oeis.org/A181080}.
+\bibitem{hanna84} P. D. Hanna, OEIS A181084, NAME and COMMENT,
+28 October 2010; revision 9, 22 September 2025.
+\url{https://oeis.org/A181084}.
+\bibitem{hanna70} P. D. Hanna, OEIS A181070, NAME and COMMENT,
+2 October 2010; revision 11, 22 September 2025.
+\url{https://oeis.org/A181070}.
+\bibitem{hanna894} P. D. Hanna, OEIS A166894, NAME,
+23 November 2009; revision 2, 30 March 2012.
+\url{https://oeis.org/A166894}.
+\bibitem{negative} P. D. Hanna, OEIS A181074 (2 October 2010,
+revision 9, 3 August 2024), A181076 (2 October 2010, revision 2,
+30 March 2012), A181078 (3 October 2010, revision 6,
+22 September 2025), NAME and COMMENT.
+\url{https://oeis.org/A181074}, \url{https://oeis.org/A181076},
+\url{https://oeis.org/A181078}.
+\bibitem{logs} P. D. Hanna, logarithmic companion entries, NAME,
+FORMULA and EXAMPLE: \url{https://oeis.org/A181081},
+\url{https://oeis.org/A181083}, \url{https://oeis.org/A181085},
+\url{https://oeis.org/A181071}, \url{https://oeis.org/A166895},
+\url{https://oeis.org/A181075}, \url{https://oeis.org/A181077},
+\url{https://oeis.org/A181079}. A166895's separate limit formula
+is attributed there to V. Kotesovec, 20 November 2024.
+\bibitem{misc} OEIS A181072 and A181073, NAME.
+\url{https://oeis.org/A181072}, \url{https://oeis.org/A181073}.
+\bibitem{km} C. Krattenthaler and T. W. M\"uller,
+Truncated versions of Dwork's lemma for exponentials of power series
+and $p$-divisibility of arithmetic functions,
+\emph{Adv. Math.} \textbf{283} (2015), 489--529.
+\href{https://doi.org/10.1016/j.aim.2015.05.018}{doi:10.1016/j.aim.2015.05.018};
+\href{https://arxiv.org/abs/1412.7014v2}{arXiv:1412.7014v2}, Lemma 1.
+\bibitem{moree} P. Moree, The formal series Witt transform,
+\emph{Discrete Math.} \textbf{295} (2005), 143--160.
+\href{https://doi.org/10.1016/j.disc.2005.03.004}{doi:10.1016/j.disc.2005.03.004};
+\href{https://arxiv.org/abs/math/0311194v2}{arXiv:math/0311194v2}.
+\bibitem{bgw} J. Byszewski, G. Graff and T. Ward,
+Dold sequences, periodic points, and dynamics,
+\emph{Bull. Lond. Math. Soc.} \textbf{53} (2021), 1263--1298.
+\href{https://doi.org/10.1112/blms.12531}{doi:10.1112/blms.12531};
+\href{https://arxiv.org/abs/2007.04031}{arXiv:2007.04031}.
+\bibitem{bhs} F. Beukers, M. Houben and A. Straub,
+Gauss congruences for rational functions in several variables,
+\emph{Acta Arith.} \textbf{184} (2018), 341--362.
+\href{https://doi.org/10.4064/aa170614-13-7}{doi:10.4064/aa170614-13-7}.
+\end{thebibliography}
+\paragraph{License.}
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0).}
+\end{document}
